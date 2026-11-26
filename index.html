@@ -11,7 +11,10 @@
 
   gtag('config', 'G-FFK6FS3TH1');
 </script>
-  
+
+
+
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MeteoExplora • Collado Villalba (900 m)</title>
@@ -51,14 +54,84 @@
       gap: 10px;
     }
     nav .logo { font-weight: 700; font-size: 1.2rem; color: var(--accent); }
-    nav .links a {
+    nav .links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+    nav .links a,
+    nav .dropdown-toggle {
       color: var(--text);
       text-decoration: none;
-      margin-left: 15px;
+      font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
     }
-    nav .links a:hover { color: var(--accent); }
+    nav .links a:hover,
+    nav .dropdown-toggle:hover { color: var(--accent); }
+
+    /* Menú desplegable de modelos meteorológicos */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .dropdown-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    .dropdown.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      min-width: 245px;
+      padding: 7px;
+      background: #17243d;
+      border: 1px solid #334d6b;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      z-index: 200;
+    }
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+    nav .links .dropdown-menu a {
+      display: block;
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    nav .links .dropdown-menu a:hover {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    @media (max-width: 600px) {
+      nav {
+        align-items: flex-start;
+      }
+      nav .links {
+        width: 100%;
+        gap: 10px 14px;
+      }
+      .dropdown-menu {
+        left: 0;
+        right: auto;
+      }
+    }
 
 
 
@@ -246,6 +319,28 @@
     .section-title { font-size: 1.3rem; margin: 30px 0 15px; border-left: 4px solid var(--accent); padding-left: 12px; }
     iframe { width: 100%; border: none; border-radius: 12px; }
 
+/* TÍTULO PRINCIPAL: CONDICIONES ACTUALES */
+.section-title.titulo-principal {
+  border-left: none;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.7rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin: 30px 0 20px;
+}
+
+/* INDICADOR VERDE */
+.titulo-principal .punto-verde {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+
+
+
 
     /* Enlaces rápidos estilo MeteoTetuán */
     .links-grid {
@@ -277,6 +372,120 @@
       border-top: 1px solid #334155;
     }
   </style>
+<style>
+
+
+  /* SEGUNDO SENSOR: SWITCHBOT INDOOR/OUTDOOR */
+  .switchbot-panel {
+    margin: 24px 0 28px;
+    padding: 20px;
+    background: linear-gradient(145deg, #172b49 0%, #18263d 100%);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 16px;
+  }
+  .switchbot-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .switchbot-panel-heading h3 {
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+    color: #f8fafc;
+  }
+  .switchbot-panel-heading p {
+    color: #aabbd0;
+    font-size: 0.82rem;
+  }
+  .switchbot-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid #475569;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+  .switchbot-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f59e0b;
+    flex: 0 0 8px;
+  }
+  .switchbot-status.online::before { background: #22c55e; }
+  .switchbot-status.error::before { background: #ef4444; }
+  .switchbot-grid { margin-bottom: 16px; }
+  .switchbot-grid .card { border-color: rgba(167, 139, 250, 0.28); }
+  .switchbot-grid .card-title { color: #c4b5fd; }
+  .switchbot-grid .card-value { color: #c4b5fd; }
+  .switchbot-comparison {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid #3b4a63;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .switchbot-comparison h4 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: #f8fafc;
+  }
+  .switchbot-comparison-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .switchbot-comparison-row:last-of-type { border-bottom: 0; }
+  .switchbot-comparison-label { color: #cbd5e1; font-size: 0.88rem; }
+  .switchbot-comparison-value { color: #f8fafc; font-weight: 700; text-align: right; }
+  .switchbot-comparison-detail {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.72rem;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  .switchbot-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #94a3b8;
+    font-size: 0.76rem;
+    margin-top: 12px;
+  }
+  .switchbot-note {
+    color: #94a3b8;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) {
+    .switchbot-panel { padding: 15px; }
+    .switchbot-panel-heading { flex-direction: column; }
+    .switchbot-comparison-row { align-items: flex-start; }
+    .switchbot-comparison-value { min-width: 110px; }
+  }
+
+
+
+
+
+
+
+
+
+
+</style>
 </head>
 <body>
 
@@ -285,12 +494,28 @@
     <div class="links">
       <a href="#radar-meteociel">Radar Meteociel</a>
       <a href="#radar-windy">Radar Windy</a>
-      <a href="#modelos-meteorologicos">Modelos meteorológicos</a>
-      <a href="#webcam">Webcam</a>
 
+      <div class="dropdown" id="modelos-dropdown">
+        <button
+          class="dropdown-toggle"
+          id="modelos-dropdown-toggle"
+          type="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="modelos-dropdown-menu"
+        >
+          Modelos meteorológicos <span class="dropdown-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="dropdown-menu" id="modelos-dropdown-menu" role="menu">
+          <a role="menuitem" href="https://www.meteopt.com/modelos/gfs" target="_blank" rel="noopener noreferrer">❄️ Modelo Americano (GFS)</a>
+          <a role="menuitem" href="https://harmoniearome.es/" target="_blank" rel="noopener noreferrer">🌧️ ECMWF ENS / HARMONIE-AROME</a>
+          <a role="menuitem" href="https://www.aemet.es/es/eltiempo/prediccion/municipios/collado-villalba-id28047" target="_blank" rel="noopener noreferrer">🌤️ Tiempo AEMET · Collado Villalba</a>
+        </div>
+      </div>
+
+      <a href="#webcam">Webcam</a>
     </div>
   </nav>
-</nav>
 
 
 
@@ -365,38 +590,66 @@
 </style>
 
 
+<h1 class="section-title titulo-principal" id="actual">
+  <span class="punto-verde" aria-hidden="true"></span>
+  Condiciones actuales
+</h1>
 
-<h2 class="section-title" id="actual">
-  <span class="punto-verde"></span>&nbsp;
-Condiciones actuales
-</h2>
+
+
+
+<h2 class="section-title" id="actual">Ecowitt WN32</h2>
 
     <div class="grid">
       <div class="card">
         <div class="card-title">Temperatura Exterior</div>
         <div class="card-value" id="temp" style="color: var(--warm);">-- °C</div>
-        <div class="card-sub">Sensor exterior Ecowitt WN32</div>
       </div>
       <div class="card">
         <div class="card-title">Humedad Relativa</div>
         <div class="card-value" id="hum" style="color: var(--accent);">-- %</div>
-        <div class="card-sub">Aire exterior</div>
       </div>
       <div class="card">
         <div class="card-title">Punto de Rocío</div>
         <div class="card-value" id="dew">-- °C</div>
-        <div class="card-sub">Condensación</div>
       </div>
       <div class="card">
         <div class="card-title">Sensación Térmica</div>
         <div class="card-value" id="feels">-- °C</div>
-        <div class="card-sub">Temperatura percibida</div>
       </div>
     </div>
 
 
 
+<!-- SEGUNDO SENSOR: SWITCHBOT EXTERIOR -->
+  <h2 class="section-title" id="actual">SwitchBot Exterior</h2>
 
+  <div class="grid switchbot-grid">
+    <div class="card">
+      <div class="card-title">Temperatura exterior</div>
+      <div class="card-value" id="switchbot-temp">-- °C</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Humedad relativa</div>
+      <div class="card-value" id="switchbot-hum">-- %</div>
+    </div>
+  </div>
+
+  <div class="switchbot-comparison">
+    <h4>📊 Comparativa de sensores</h4>
+    <div class="switchbot-comparison-row">
+      <span class="switchbot-comparison-label">Diferencia de temperatura</span>
+      <span class="switchbot-comparison-value">
+        <span id="switchbot-temp-diff">--</span>
+      </span>
+    </div>
+    <div class="switchbot-comparison-row">
+      <span class="switchbot-comparison-label">Diferencia de humedad</span>
+      <span class="switchbot-comparison-value">
+        <span id="switchbot-hum-diff">--</span>
+      </span>
+    </div>
+  </div>
 
 
 
@@ -484,203 +737,6 @@ Condiciones actuales
 
 
 
-<!-- MODELOS METEOROLÓGICOS -->
-<section class="modelos-section" id="modelos-meteorologicos">
-
-  <h2 class="section-title">
-    📊 Modelos meteorológicos
-  </h2>
-
-  <a
-    class="modelo-card"
-    href="https://www.meteopt.com/modelos/gfs"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <div class="modelo-icon">❄️</div>
-
-    <div class="modelo-info">
-      <span class="modelo-tag">PREDICCIÓN GLOBAL</span>
-      <h3>Modelo Americano (GFS)</h3>
-      <p>
-        Consulta la previsión de cota de nieve del modelo americano GFS.
-      </p>
-    </div>
-    <div class="modelo-arrow">↗</div>
-  </a>
-
-</section>
-
-<style>
-  .modelos-section {
-    width: 100%;
-    margin: 24px auto;
-  }
-
-  .modelo-card {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 20px;
-    width: 100%;
-    box-sizing: border-box;
-    text-decoration: none;
-    color: #fff;
-    background: linear-gradient(120deg, #142e50, #17243d);
-    border: 1px solid rgba(96, 165, 250, 0.25);
-    border-radius: 15px;
-    margin-bottom: 15px;
-    transition: transform .25s ease,
-                border-color .25s ease,
-                box-shadow .25s ease;
-  }
-
-  .modelo-card:hover {
-    transform: translateY(-3px);
-    border-color: #38bdf8;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
-  }
-
-  .modelo-icon {
-    flex-shrink: 0;
-    width: 55px;
-    height: 55px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(56, 189, 248, .13);
-    border: 1px solid rgba(56, 189, 248, .2);
-    border-radius: 13px;
-    font-size: 27px;
-  }
-.modelo-icon img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  display: block;
-}
-
-
-
-
-  .modelo-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .modelo-tag {
-    color: #38bdf8;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-
-  .modelo-info h3 {
-    margin: 5px 0;
-    font-size: 17px;
-    font-weight: 700;
-  }
-
-  .modelo-info p {
-    margin: 0;
-    color: #aabbd0;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .modelo-arrow {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: rgba(56, 189, 248, .15);
-    color: #38bdf8;
-    font-size: 21px;
-    transition: transform .25s ease;
-  }
-
-  .modelo-card:hover .modelo-arrow {
-    transform: translate(3px, -3px);
-  }
-
-  @media (max-width: 500px) {
-    .modelo-card {
-      gap: 12px;
-      padding: 15px;
-    }
-
-    .modelo-icon {
-      width: 45px;
-      height: 45px;
-      font-size: 23px;
-    }
-
-    .modelo-info h3 {
-      font-size: 15px;
-    }
-
-    .modelo-info p {
-      font-size: 12px;
-    }
-  }
-</style>
-
-
-
-<!-- ACCESO HARMONIE-AROME -->
-<a
-  class="modelo-card"
-  href="https://harmoniearome.es/"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <div class="modelo-icon">
-    <img src="imagen_harmonie.jpg" alt="HARMONIE-AROME">
-  </div>
-
-  <div class="modelo-info">
-    <span class="modelo-tag">PREDICCIÓN DE ALTA RESOLUCIÓN</span>
-    <h3>Modelo HARMONIE-AROME</h3>
-    <p>
-      Consulta mapas meteorológicos de alta resolución
-      y evolución de las precipitaciones.
-    </p>
-  </div>
-
-  <div class="modelo-arrow">↗</div>
-</a>
-
-
-
-
-
-
-
-<!-- ACCESO AEMET -->
-<a
-  class="modelo-card"
-  href="https://www.aemet.es/es/eltiempo/prediccion/municipios/collado-villalba-id28047"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <div class="modelo-icon">
-     <img src="imagen_aemet.jpg" alt="Logotipo AEMET">
-  </div>
-
-  <div class="modelo-info">
-    <span class="modelo-tag">PREDICCIÓN OFICIAL</span>
-    <h3>Tiempo AEMET · Collado Villalba</h3>
-    <p>
-      Consulta la previsión oficial, temperaturas,
-      precipitaciones y evolución del tiempo.
-    </p>
-  </div>
-
-  <div class="modelo-arrow">↗</div>
-</a>
 
 
 
@@ -791,7 +847,8 @@ Condiciones actuales
 
     <h2 class="section-title" id="estacion">Información del observatorio</h2>
     <div class="card">
-      <p>Sensor termohigrómetro exterior <strong>Ecowitt WN32</strong> con garita meteorológica, situado en el Parque de La Coruña, en el municipio de Collado Villalba (Madrid), a 900 metros de altitud.</p>
+      <p>Sensores termohigrómetros exteriores <strong>Ecowitt WN32</strong> y <strong>SwitchBot</strong> 
+        con orientación norte libre de radiación solar en garita meteorológica TFA, situados en el Parque de La Coruña, en el municipio de Collado Villalba (Madrid), a 900 metros de altitud.</p>
     </div>
 
     <footer>
@@ -802,6 +859,39 @@ Condiciones actuales
   </div>
 
   <script>
+    // Desplegable del menú de modelos meteorológicos
+    (function () {
+      const dropdown = document.getElementById("modelos-dropdown");
+      const toggle = document.getElementById("modelos-dropdown-toggle");
+
+      if (!dropdown || !toggle) return;
+
+      function cerrarMenu() {
+        dropdown.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+
+      toggle.addEventListener("click", function () {
+        const estaAbierto = dropdown.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(estaAbierto));
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!dropdown.contains(event.target)) cerrarMenu();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          cerrarMenu();
+          toggle.focus();
+        }
+      });
+
+      dropdown.querySelectorAll(".dropdown-menu a").forEach(function (enlace) {
+        enlace.addEventListener("click", cerrarMenu);
+      });
+    })();
+
     // SUSTITUYE ESTOS 3 VALORES POR LOS DE TU CUENTA ECOWITT.NET
     const APP_KEY = "TU_APPLICATION_KEY_AQUI";
     const API_KEY = "TU_API_KEY_AQUI";
@@ -829,6 +919,142 @@ Condiciones actuales
     actualizarTiempo();
     setInterval(actualizarTiempo, 300000);
   </script>
+
+
+
+<!-- CONEXIÓN DEL SENSOR SWITCHBOT A TRAVÉS DE UN PROXY SEGURO -->
+<script>
+(function () {
+  "use strict";
+
+  // Sustituye esta URL por la dirección de tu Cloudflare Worker cuando lo publiques.
+  // No introduzcas aquí el Token ni la Secret Key de SwitchBot.
+  const SWITCHBOT_PROXY_URL = "https://NOMBRE-DE-TU-WORKER.TU-SUBDOMINIO.workers.dev/api/switchbot";
+  const INTERVALO_ACTUALIZACION = 300000; // 5 minutos
+
+  let lecturaSwitchBot = { temperatura: null, humedad: null };
+
+  const elementos = {
+    temperatura: document.getElementById("switchbot-temp"),
+    humedad: document.getElementById("switchbot-hum"),
+    estado: document.getElementById("switchbot-status"),
+    bateria: document.getElementById("switchbot-battery"),
+    actualizado: document.getElementById("switchbot-updated"),
+    diferenciaTemperatura: document.getElementById("switchbot-temp-diff"),
+    detalleTemperatura: document.getElementById("switchbot-temp-detail"),
+    diferenciaHumedad: document.getElementById("switchbot-hum-diff"),
+    detalleHumedad: document.getElementById("switchbot-hum-detail")
+  };
+
+  function formatearNumero(valor, decimales) {
+    return new Intl.NumberFormat("es-ES", {
+      minimumFractionDigits: decimales,
+      maximumFractionDigits: decimales
+    }).format(valor);
+  }
+
+  function leerValorTarjeta(id) {
+    const elemento = document.getElementById(id);
+    if (!elemento) return null;
+    const coincidencia = elemento.textContent.match(/-?\d+(?:[.,]\d+)?/);
+    if (!coincidencia) return null;
+    const valor = Number(coincidencia[0].replace(",", "."));
+    return Number.isFinite(valor) ? valor : null;
+  }
+
+  function actualizarComparativa() {
+    const ecowittTemperatura = leerValorTarjeta("temp");
+    const ecowittHumedad = leerValorTarjeta("hum");
+    const switchbotTemperatura = lecturaSwitchBot.temperatura;
+    const switchbotHumedad = lecturaSwitchBot.humedad;
+
+    if (ecowittTemperatura === null || switchbotTemperatura === null) {
+      elementos.diferenciaTemperatura.textContent = "--";
+      elementos.detalleTemperatura.textContent = "Esperando lecturas de ambos sensores";
+    } else {
+      const diferencia = switchbotTemperatura - ecowittTemperatura;
+      const direccion = Math.abs(diferencia) < 0.05
+        ? "Sin diferencia apreciable"
+        : (diferencia > 0 ? "SwitchBot más cálido" : "SwitchBot más frío");
+      elementos.diferenciaTemperatura.textContent = formatearNumero(Math.abs(diferencia), 1) + " °C";
+      elementos.detalleTemperatura.textContent = direccion;
+    }
+
+    if (ecowittHumedad === null || switchbotHumedad === null) {
+      elementos.diferenciaHumedad.textContent = "--";
+      elementos.detalleHumedad.textContent = "Esperando lecturas de ambos sensores";
+    } else {
+      const diferencia = switchbotHumedad - ecowittHumedad;
+      const direccion = Math.abs(diferencia) < 0.5
+        ? "Sin diferencia apreciable"
+        : (diferencia > 0 ? "SwitchBot marca más humedad" : "SwitchBot marca menos humedad");
+      elementos.diferenciaHumedad.textContent = formatearNumero(Math.abs(diferencia), 0) + " puntos";
+      elementos.detalleHumedad.textContent = direccion;
+    }
+  }
+
+  function mostrarEstado(mensaje, tipo) {
+    elementos.estado.textContent = mensaje;
+    elementos.estado.classList.remove("online", "error");
+    if (tipo) elementos.estado.classList.add(tipo);
+  }
+
+  async function actualizarSwitchBot() {
+    if (SWITCHBOT_PROXY_URL.includes("NOMBRE-DE-TU-WORKER")) {
+      mostrarEstado("Conexión pendiente de configurar", "");
+      return;
+    }
+
+    try {
+      const respuesta = await fetch(SWITCHBOT_PROXY_URL, { method: "GET", cache: "no-store" });
+      if (!respuesta.ok) throw new Error("El servicio de SwitchBot respondió con HTTP " + respuesta.status);
+
+      const datos = await respuesta.json();
+      if (!datos.ok) throw new Error(datos.error || "No se han recibido datos válidos de SwitchBot");
+      if (!Number.isFinite(Number(datos.temperature)) || !Number.isFinite(Number(datos.humidity))) {
+        throw new Error("La respuesta no contiene temperatura y humedad válidas");
+      }
+
+      lecturaSwitchBot.temperatura = Number(datos.temperature);
+      lecturaSwitchBot.humedad = Number(datos.humidity);
+      elementos.temperatura.textContent = formatearNumero(lecturaSwitchBot.temperatura, 1) + " °C";
+      elementos.humedad.textContent = formatearNumero(lecturaSwitchBot.humedad, 0) + " %";
+
+      if (datos.battery !== null && datos.battery !== undefined) {
+        elementos.bateria.textContent = "Batería (indicador por tramos): " + datos.battery + "%";
+      } else {
+        elementos.bateria.textContent = "Batería: no disponible";
+      }
+
+      const fecha = datos.updatedAt ? new Date(datos.updatedAt) : new Date();
+      elementos.actualizado.textContent = "Última actualización: " + fecha.toLocaleString("es-ES", {
+        timeZone: "Europe/Madrid",
+        dateStyle: "short",
+        timeStyle: "medium"
+      });
+      mostrarEstado("SwitchBot conectado", "online");
+      actualizarComparativa();
+    } catch (error) {
+      console.error("Error al actualizar SwitchBot:", error);
+      mostrarEstado("No se ha podido actualizar SwitchBot", "error");
+      // Si ya existía una lectura, se conserva en pantalla y se mantiene su hora.
+    }
+  }
+
+  // Recalcula la comparativa cuando cambian los valores del Ecowitt, sin tocar su código.
+  ["temp", "hum"].forEach(function (id) {
+    const elemento = document.getElementById(id);
+    if (elemento && "MutationObserver" in window) {
+      const observador = new MutationObserver(actualizarComparativa);
+      observador.observe(elemento, { childList: true, characterData: true, subtree: true });
+    }
+  });
+
+  actualizarComparativa();
+  actualizarSwitchBot();
+  window.setInterval(actualizarSwitchBot, INTERVALO_ACTUALIZACION);
+})();
+</script>
 
 </body>
 </html>
